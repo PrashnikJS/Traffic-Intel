@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B0F14;
+  --color-panel: #111827;
+  --color-accentBlue: #00D4FF;
+  --color-neonCyan: #00FFF0;
+  --color-criticalRed: #FF3B30;
+  --color-warningAmber: #FFC107;
+  --color-safeGreen: #22C55E;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-gray-100 font-sans antialiased overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-panel/80 backdrop-blur-md border border-gray-800 shadow-xl;
+  }
+  
+  /* Custom Scrollbar for a sleek look */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+/* Leaflet dark theme tweaks */
+.leaflet-container {
+  background: #0B0F14 !important;
+  font-family: inherit;
+}
+.leaflet-bar a {
+  @apply !bg-panel/80 !backdrop-blur-md !border-gray-800 !text-gray-300 hover:!text-white hover:!bg-gray-800 !transition-colors;
+}
+.leaflet-popup-content-wrapper {
+  @apply !bg-panel !text-white !border !border-gray-800 !shadow-xl !rounded-lg;
+}
+.leaflet-popup-tip {
+  @apply !bg-panel !border !border-gray-800;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.pulse-red-zone {
+  animation: pulse-ring 2s infinite ease-in-out;
+  transform-origin: center;
+  transform-box: fill-box;
+}
